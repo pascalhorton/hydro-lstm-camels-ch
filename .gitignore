@@ -4,3 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.npz
 runs/
+# Outputs written by the notebooks
+simulations_*.csv
+hydrograph_*.png
+!regional/results/*.png

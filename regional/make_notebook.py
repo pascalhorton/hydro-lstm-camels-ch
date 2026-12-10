@@ -84,6 +84,33 @@ ax[1].fill_between(df.index[te], df["SWE"][te], color=GREEN, alpha=0.5, lw=0)
 ax[1].set_xlim(pd.Timestamp(period.start), pd.Timestamp(period.stop))
 ax[1].set_ylabel("SWE (mm)")
 plt.tight_layout()"""),
+md("""The ensemble mean hides how much the five models differ. The next plot shows each of them; the
+figure is also saved as a PNG file next to the notebook."""),
+code("""fig, ax = plt.subplots(figsize=(10, 4.2))
+ax.plot(q_obs[period], color=INK, lw=1.3, label="Observed", zorder=3)
+for k, c in enumerate(sim.columns):
+    label = f"Single models ({len(sim.columns)})" if k == 0 else None
+    ax.plot(sim[c][te][period], color=BLUE, lw=0.8, alpha=0.45, label=label)
+ax.plot(q_ens[period], color=RED, lw=1.3, label="Ensemble mean", zorder=4)
+nse_single = [rm.nse(sim[c][te], q_obs) for c in sim.columns]
+ax.set_title(f"{GAUGE} {attrs.loc[GAUGE, 'river']} at {attrs.loc[GAUGE, 'name']}, test NSE: ensemble mean "
+             f"{rm.nse(q_ens, q_obs):.2f}, single models {min(nse_single):.2f} to {max(nse_single):.2f}",
+             fontsize=10.5)
+ax.set_ylabel("Q (mm/d)")
+ax.legend(frameon=False, loc="upper left")
+ax.grid(alpha=0.3)
+plt.tight_layout()
+fig.savefig(f"hydrograph_ensemble_{GAUGE}.png", dpi=150)"""),
+md("""## Save the simulated discharge
+
+The table below holds the daily discharge of the test period (mm/d): observed, each model, and the ensemble
+mean. It is saved as a CSV file next to the notebook. In Colab, the file appears in the *Files* panel (folder
+icon on the left), from where it can be downloaded."""),
+code("""table = pd.concat([q_obs.rename("Q_obs"), sim[te].add_prefix("Q_lstm_"), q_ens.rename("Q_lstm_mean")], axis=1)
+file_name = f"simulations_{GAUGE}.csv"
+table.round(3).to_csv(file_name, index_label="date")
+print("Saved", file_name)
+table.head()"""),
 md("""## Looking inside: is there a snow cell?
 
 We run the first model with sequences of 365 days (spin-up) and keep the cell state c at the last day of
@@ -126,5 +153,6 @@ md("""## Things to try
 ]
 nb = nbf.v4.new_notebook(cells=cells)
 nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
-nbf.write(nb, "apply_regional_lstm.ipynb")
+with open("apply_regional_lstm.ipynb", "w", encoding="utf-8", newline="\n") as f:
+    nbf.write(nb, f)
 print("written")
