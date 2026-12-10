@@ -45,7 +45,7 @@ trained network keeps track of something that closely follows the snowpack.
 
 The setup follows Kratzert et al. (2018), who first applied LSTMs to rainfall-runoff modelling and found
 a snow-like cell state. The way the cell states are probed follows Lees et al. (2022). Everything runs on
-a CPU: one training run takes one to two minutes.
+a CPU: one training run takes two to three minutes.
 
 Steps:
 
@@ -65,23 +65,26 @@ Data: CAMELS-CH v0.9 (Höge et al., 2023), licence CC BY 4.0.
 md("""
 ## 1. Setup
 
-In Google Colab, the helper functions (`lstm_tools.py`, data loading and plots) are downloaded and the data
-are read directly from the GitHub repository. Locally, the files of the repository are used.
+In Google Colab, the GitHub repository (notebooks, helper functions in `lstm_tools.py`, and data) is first
+copied to the Colab machine, which takes a few seconds. Locally, run the notebook from the repository folder.
 """)
 
 code("""
+import os
 import sys
 import time
-import urllib.request
+import subprocess
 
 REPO_URL = "https://github.com/pascalhorton/hydro-lstm-camels-ch"
 
 if "google.colab" in sys.modules:
-    raw_url = REPO_URL.replace("github.com", "raw.githubusercontent.com") + "/main"
-    urllib.request.urlretrieve(f"{raw_url}/lstm_tools.py", "lstm_tools.py")
-    DATA = f"{raw_url}/data"     # data read directly from GitHub
-else:
-    DATA = "data"                # local copy (run the notebook from the repository folder)
+    repo_dir = "/content/hydro-lstm-camels-ch"
+    if not os.path.exists(repo_dir):     # copy the repository only once per Colab session
+        subprocess.run(["git", "clone", "--depth", "1", REPO_URL, repo_dir], check=True)
+    os.chdir(repo_dir)                   # from here on, Colab works like a local copy
+    sys.path.insert(0, repo_dir)         # so that lstm_tools.py is found
+
+DATA = "data"                            # folder with the catchment files
 
 import numpy as np
 import pandas as pd
@@ -447,7 +450,7 @@ md("""
 ## 8. Experiments to try
 
 The function below repeats steps 2 to 7 for any catchment, set of inputs, sequence length, number of
-units and random seed, and returns the results. Each run takes one to two minutes. The results of the
+units and random seed, and returns the results. Each run takes two to three minutes. The results of the
 model trained above are stored for comparison.
 """)
 
@@ -723,7 +726,10 @@ def build(solved):
             nb.cells.append(nbf.v4.new_markdown_cell(text))
     nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
     nb.metadata["language_info"] = {"name": "python"}
-    nbf.write(nb, ROOT / name)
+    for i, cell in enumerate(nb.cells):
+        cell.id = f"cell-{i:02d}"                      # stable ids: rebuilding does not change the file
+    with open(ROOT / name, "w", encoding="utf-8", newline="\n") as f:
+        nbf.write(nb, f)
     print("written", name)
 
 

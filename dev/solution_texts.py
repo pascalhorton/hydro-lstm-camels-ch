@@ -42,8 +42,8 @@ models trained with different seeds are commonly used.
 """,
     "units_text": """
 **What we found.** With 8 units (about 500 weights), the test NSE is 0.82 and a snow cell still exists
-(|r| = 0.86). Training takes less than half the time. With 64 units (about 18,000 weights), training takes
-about twice as long and the test NSE is 0.84, not better than with 32 units (0.89). These differences
+(|r| = 0.86), and training is faster. With 64 units (about 18,000 weights), training is clearly slower
+and the test NSE is 0.84, not better than with 32 units (0.89). These differences
 are within the spread between seeds (experiment C), so one run per size does not show a clear winner. For
 one catchment with 24 years of training data, 32 units are enough. Larger models pay off when they are
 trained on many catchments at once.
