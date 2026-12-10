@@ -19,12 +19,12 @@ HERE = Path(__file__).resolve().parent
 GREEN, RED, INK = "#1B9E77", "#E4003C", "#222222"
 plt.rcParams.update({"font.size": 11})
 import pandas as pd
-attrs = pd.read_csv(HERE / "inputs" / "attributes.csv", index_col="gauge_id")
+attrs = pd.read_csv(HERE.parent / "data" / "attributes.csv", index_col="gauge_id")
 models = rm.load_models(wfile)
 
 fig, axes = plt.subplots(len(gauges), 1, figsize=(10, 2.4 * len(gauges)), sharex=True)
 for ax, g in zip(np.atleast_1d(axes), gauges):
-    df, stat = rm.load_catchment(HERE / "inputs", g)
+    df, stat = rm.load_catchment(HERE.parent / "data", g)
     d = df.loc["2008-10-01":"2020-09-30"]
     _, c = rm.predict(models, d, stat, return_states=True)
     keep = np.asarray(d.index >= "2009-10-01")

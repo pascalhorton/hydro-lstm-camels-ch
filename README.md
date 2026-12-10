@@ -7,6 +7,7 @@ modelling class at the University of Bern (HS2026).
 
 | Folder | Content |
 |---|---|
+| `data/` | Daily inputs (P, Tmin, Tmean, Tmax, PET), discharge and SWE of 232 CAMELS-CH catchments (1981-2020), and their attributes (`attributes.csv`) |
 | `regional/` | A pre-trained regional LSTM (215 Swiss and neighbouring catchments, with static attributes) that can be applied to any of 232 CAMELS-CH catchments without training. See [`regional/README.md`](regional/README.md). |
 
 A hands-on notebook in which students train an LSTM on a single catchment will be added.
@@ -29,7 +30,7 @@ jupyter notebook
 
 ## Data
 
-The inputs in `regional/inputs/` are derived from CAMELS-CH v0.9 (doi:10.5281/zenodo.15025258), licensed
+The catchment files in `data/` are derived from CAMELS-CH v0.9 (doi:10.5281/zenodo.15025258), licensed
 under CC BY 4.0:
 
 Höge, M., et al. (2023). CAMELS-CH: hydro-meteorological time series and landscape attributes for 331

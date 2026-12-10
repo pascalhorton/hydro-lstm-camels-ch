@@ -2,7 +2,7 @@
 
 An LSTM trained on 215 catchments of CAMELS-CH at once, with static catchment attributes as additional
 inputs (Kratzert et al., 2019). The weights are provided, so that the model can be applied to any of the
-232 catchments listed in `inputs/attributes.csv` without training.
+232 catchments listed in `../data/attributes.csv` without training.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pascalhorton/hydro-lstm-camels-ch/blob/main/regional/apply_regional_lstm.ipynb)
 
@@ -12,8 +12,8 @@ inputs (Kratzert et al., 2019). The weights are provided, so that the model can 
 |---|---|
 | `apply_regional_lstm.ipynb` | Example: apply the model to one catchment, evaluate it, find the snow cell |
 | `weights/*.pt` | Trained weights (ensemble of 5 models, 256 units each) and normalisation statistics |
-| `inputs/CAMELS_CH_<id>.csv.gz` | Daily inputs, discharge and SWE of each catchment (1981-2020) |
-| `inputs/attributes.csv` | Static attributes used by the model, names, coordinates, `train_basin` flag |
+| `../data/CAMELS_CH_<id>.csv.gz` | Daily inputs, discharge and SWE of each catchment (1981-2020), shared with the other notebooks |
+| `../data/attributes.csv` | Static attributes used by the model, names, coordinates, `train_basin` flag |
 | `regional_model.py` | Model class, loading, prediction (used by the notebook) |
 | `regional_data.py` | Reading CAMELS-CH and computing the attributes (used for training and applying) |
 | `build_cache.py`, `train_regional.py` | Data preparation and training |

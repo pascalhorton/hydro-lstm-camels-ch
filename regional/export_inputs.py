@@ -7,7 +7,7 @@ and whether the catchment was used in training).
 Source: CAMELS-CH v0.9, Höge et al. (2023), doi:10.5194/essd-15-5755-2023, data
 doi:10.5281/zenodo.15025258, licence CC BY 4.0. Gaps of up to 5 days in the inputs are interpolated.
 
-Usage: python export_inputs.py <camels_ch_dir> <out_dir>
+Usage: python export_inputs.py <camels_ch_dir> ../data
 Prepared with the assistance of Claude (Anthropic).
 """
 import sys

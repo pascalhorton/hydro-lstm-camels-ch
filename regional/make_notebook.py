@@ -31,8 +31,10 @@ if "google.colab" in sys.modules:
     if not Path("repo").exists():
         os.system(f"git clone --depth 1 {REPO_URL} repo")
     ROOT = Path("repo/regional")
+    DATA = Path("repo/data")
 else:
     ROOT = Path(".")          # run from the folder containing this notebook
+    DATA = Path("../data")    # daily inputs and attributes of all catchments
 sys.path.insert(0, str(ROOT))
 
 import numpy as np
@@ -48,10 +50,10 @@ md("""## The catchments
 
 `attributes.csv` lists the 232 catchments the model can be applied to. `train_basin` tells whether the
 catchment was used in training (its 2009-2020 test period was still never seen)."""),
-code("""attrs = pd.read_csv(ROOT / "inputs" / "attributes.csv", index_col="gauge_id")
+code("""attrs = pd.read_csv(DATA / "attributes.csv", index_col="gauge_id")
 attrs[["name", "river", "area", "elev_mean", "frac_snow", "glac_perc", "train_basin"]].head(10)"""),
 code("""GAUGE = 2263    # Chamuerabach at La Punt-Chamues-ch; try others, e.g. 2355, 2034, 2009
-df, stat = rm.load_catchment(ROOT / "inputs", GAUGE)
+df, stat = rm.load_catchment(DATA, GAUGE)
 print(attrs.loc[GAUGE, "river"], "at", attrs.loc[GAUGE, "name"], "-", attrs.loc[GAUGE, "area"], "km2")
 stat.round(2)"""),
 md("## Load the trained weights"),
