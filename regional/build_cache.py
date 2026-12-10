@@ -14,7 +14,9 @@ HERE = Path(__file__).resolve().parent
 
 topo = rd.read_attribute_file(camels_dir, "topographic")
 gauges = [g for g in topo.index[topo.water_body_type == "stream"]]
-# Excluded following the CAMELS-CH readme: bidirectional channels (2446, 2447) and Dischmabach (2327).
+# Excluded: bidirectional channels (2446, 2447), as recommended in the CAMELS-CH readme, and Dischmabach
+# (2327), whose discharge since 1999 shows irregularities according to the readme. export_inputs.py
+# still exports 2327 so that the model can be applied to it.
 gauges = [g for g in gauges if g not in (2446, 2447, 2327)]
 
 dates = pd.date_range("1981-01-01", "2020-12-31", freq="D")

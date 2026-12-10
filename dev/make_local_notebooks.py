@@ -595,7 +595,9 @@ Train the model on other catchments, for example:
 - 2355, Landwasser at Davos: another snow-dominated catchment
 
 Does the model work as well? Is there still a snow cell, and what does it look like where there is
-little snow? All 232 catchments in `data/attributes.csv` can be used (the next cell lists some of them).
+little snow? All 233 catchments in `data/attributes.csv` can be used (the next cell lists some of them).
+One exception to keep in mind: for 2327, Dischmabach at Davos, the CAMELS-CH readme states that discharge
+since 1999 shows irregularities and should be used with caution.
 
 Note on the SWE data: where snow survives the summer (on glaciers and at high elevation), the SWE series
 drops to zero on 2 September of every year. This reset is in the data, not in the model.

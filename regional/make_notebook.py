@@ -48,7 +48,7 @@ BLUE, RED, GREEN, AMBER, INK, MUTED = "#1F77B4", "#E4003C", "#1B9E77", "#C7880A"
 plt.rcParams.update({"font.size": 11})"""),
 md("""## The catchments
 
-`attributes.csv` lists the 232 catchments the model can be applied to. `train_basin` tells whether the
+`attributes.csv` lists the 233 catchments the model can be applied to. `train_basin` tells whether the
 catchment was used in training (its 2009-2020 test period was still never seen)."""),
 code("""attrs = pd.read_csv(DATA / "attributes.csv", index_col="gauge_id")
 attrs[["name", "river", "area", "elev_mean", "frac_snow", "glac_perc", "train_basin"]].head(10)"""),

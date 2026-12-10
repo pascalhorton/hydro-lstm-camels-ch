@@ -11,8 +11,8 @@ accompanies the lecture on machine learning in hydrological modelling at the Uni
 | `train_local_lstm.ipynb` | Tutorial: train an LSTM on one Swiss catchment, evaluate it, and find the cell state that follows the snowpack. Ends with experiments to try (sequence length, inputs, random seeds, other catchments, model size). |
 | `train_local_lstm_solutions.ipynb` | The same notebook with all experiments run and discussed |
 | `lstm_tools.py` | Helper functions for the tutorial (data loading, plots) |
-| `data/` | Daily inputs (P, Tmin, Tmean, Tmax, PET), discharge and SWE of 232 CAMELS-CH catchments (1981-2020), and their attributes (`attributes.csv`) |
-| `regional/` | A pre-trained regional LSTM (215 Swiss and neighbouring catchments, with static attributes) that can be applied to any of 232 CAMELS-CH catchments without training. See [`regional/README.md`](regional/README.md). |
+| `data/` | Daily inputs (P, Tmin, Tmean, Tmax, PET), discharge and SWE of 233 CAMELS-CH catchments (1981-2020), and their attributes (`attributes.csv`) |
+| `regional/` | A pre-trained regional LSTM (215 Swiss and neighbouring catchments, with static attributes) that can be applied to any of 233 CAMELS-CH catchments without training. See [`regional/README.md`](regional/README.md). |
 
 ## Running the notebooks
 

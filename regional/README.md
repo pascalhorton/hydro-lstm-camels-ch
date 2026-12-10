@@ -2,7 +2,7 @@
 
 An LSTM trained on 215 catchments of CAMELS-CH at once, with static catchment attributes as additional
 inputs (Kratzert et al., 2019). The weights are provided, so that the model can be applied to any of the
-232 catchments listed in `../data/attributes.csv` without training.
+233 catchments listed in `../data/attributes.csv` without training.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pascalhorton/hydro-lstm-camels-ch/blob/main/regional/apply_regional_lstm.ipynb)
 
@@ -50,11 +50,13 @@ inputs (Kratzert et al., 2019). The weights are provided, so that the model can 
 ### Catchments
 
 Of the 331 CAMELS-CH catchments, the 33 lakes are left out, and so are 2446 and 2447 (bidirectional
-channels) and 2327 (Dischmabach), as recommended in the CAMELS-CH readme. 8 large rivers without specific
-discharge are left out, and so are 55 catchments without observed temperature (24 in Germany, 19 in
-Austria, 9 in France, 3 in Italy). This leaves 232 catchments. 215 of them are used for training: the
-other 17 have less than 2 years of discharge in the training period, or a runoff ratio above 2 (karst
-springs such as 5006).
+channels, as recommended in the CAMELS-CH readme). 8 large rivers without specific discharge are left out,
+and so are 55 catchments without observed temperature (24 in Germany, 19 in Austria, 9 in France, 3 in
+Italy). 2327 (Dischmabach) was also left out of training, because the CAMELS-CH readme states that its
+discharge since 1999 shows irregularities and should be used with caution. Its data are nevertheless in
+`../data/`, so that the model can be applied to it, as to a catchment it never saw. This gives 233
+catchments. 215 of them are used for training: 17 have less than 2 years of discharge in the training
+period, or a runoff ratio above 2 (karst springs such as 5006), and the 233rd is the Dischmabach.
 
 ## Results (test period 2009-10-01 to 2020-09-30)
 
